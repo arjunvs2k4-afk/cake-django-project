@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cake Shop Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* NEW MODERN NEON THEME */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            background: linear-gradient(135deg, #0a0f24, #1b2945, #0a0f24);
+            color: #e4e4e4;
+            overflow-x: hidden;
+        }
+
+        /* NEW GLOW SIDEBAR */
+        .sidebar {
+            width: 250px;
+            background: #111726;
+            color: #fff;
+            height: 100vh;
+            position: fixed;
+            padding-top: 20px;
+            border-right: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 2px 0 15px rgba(0,0,0,0.6);
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 24px;
+            color: #7bed9f;
+            text-shadow: 0 0 10px rgba(126, 255, 178, 0.6);
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 15px 25px;
+            color: #dcdcdc;
+            text-decoration: none;
+            margin: 5px 0;
+            font-size: 15px;
+            border-left: 4px solid transparent;
+            transition: 0.3s ease;
+        }
+
+        .sidebar a:hover {
+            background: rgba(126, 255, 178, 0.1);
+            color: #7bed9f;
+            border-left: 4px solid #7bed9f;
+            text-shadow: 0 0 8px rgba(126, 255, 178, 0.7);
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+            width: 100%;
+        }
+
+        .main-content h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #7bed9f;
+            text-shadow: 0 0 12px rgba(126,255,178,0.6);
+        }
+
+        /* NEW GLOW CARDS */
+        .stats {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 180px;
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 14px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 15px rgba(0,255,180,0.15);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 25px rgba(0,255,180,0.4);
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #a0ffe0;
+        }
+
+        .card p {
+            font-size: 22px;
+            font-weight: 600;
+            margin: 0;
+            color: #fff;
+            text-shadow: 0 0 5px rgba(255,255,255,0.5);
+        }
+
+        /* NEW ADMIN ALERT */
+        .admin-alert {
+            background: linear-gradient(90deg, #7bed9f, #2ed573);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            color: #000;
+            box-shadow: 0 4px 15px rgba(0,255,150,0.3);
+        }
+
+        .admin-alert h2 { margin: 0; font-size: 20px; font-weight: 600; }
+        .admin-alert p { margin: 5px 0 0; font-size: 14px; }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <h2>🍰 Cake Shop</h2>
+        <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+        <a href="{% url 'product_list' %}">Manage Products</a>
+        <a href="{% url 'order_list' %}">Manage Orders</a>
+        <a href="{% url 'product_stock' %}">Stock & Availability</a>
+        <a href="{% url 'reports' %}">Reports & Analytics</a>
+        <a href="{% url 'admin_user_add' %}">User Management</a>
+        <a class="logout-link" href="{% url 'admin_logout' %}">Logout</a>
+    </div>
+
+    <div class="main-content">
+        <h1>Admin Dashboard</h1>
+
+        <div class="admin-alert">
+            <h2>Welcome Back, Admin! 🎉</h2>
+            <p>Your system is running smoothly. Keep managing your cake empire!</p>
+        </div>
+
+        <div class="stats">
+            <div class="card">
+                <h3>Total Orders</h3>
+                <p>{{ total_orders }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Products</h3>
+                <p>{{ total_products }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Revenue</h3>
+                <p>₹{{ total_amount }}</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

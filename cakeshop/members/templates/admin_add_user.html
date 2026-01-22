@@ -1,0 +1,294 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin - Manage Users</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'assets/plugins/fontawesome-free/css/all.min.css' %}">
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #0a0f24;
+        color: #e4ffe4;
+    }
+
+    /* Navbar */
+    .navbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 18px 40px;
+        background: #0d1a12;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 200;
+        box-shadow: 0 2px 15px rgba(0,255,120,0.3);
+    }
+
+    .brand {
+        font-size: 30px;
+        font-weight: 700;
+        color: #7bed9f;
+        letter-spacing: 1px;
+        text-shadow: 0 0 10px rgba(126,255,178,0.6);
+    }
+
+    .back-btn {
+        background: linear-gradient(135deg, #2ed573, #7bed9f);
+        padding: 10px 22px;
+        border-radius: 6px;
+        color: #0a0f24;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .back-btn:hover {
+        opacity: 0.85;
+        box-shadow: 0 0 12px rgba(46,213,115,0.6);
+    }
+
+    /* Hero Section */
+    .hero-wrap {
+        background: linear-gradient(135deg, #0a0f24, #1b2945);
+        min-height: 160vh;
+        position: relative;
+        padding-top: 160px;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        backdrop-filter: blur(4px);
+        background: rgba(0, 46, 23, 0.55);
+        z-index: 1;
+    }
+
+    /* Glassmorphism Form */
+    .user-container {
+        position: relative;
+        z-index: 5;
+        max-width: 750px;
+        margin: 0 auto;
+        padding: 35px;
+        border-radius: 18px;
+        background: rgba(46,213,115,0.15);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(126,255,178,0.3);
+        box-shadow: 0 8px 28px rgba(46,255,120,0.4);
+        color: #0a0f24;
+    }
+
+    .user-container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 36px;
+        font-weight: 600;
+        color: #7bed9f;
+        text-shadow: 0 0 12px rgba(126,255,178,0.6);
+    }
+
+    .user-container input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        margin-bottom: 14px;
+        background: rgba(46,213,115,0.15);
+        color: #e4ffe4;
+        font-size: 15px;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 14px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #2ed573, #7bed9f);
+        color: #0a0f24;
+        font-size: 18px;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: 600;
+        box-shadow: 0 5px 15px rgba(46,255,120,0.4);
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        opacity: 0.95;
+        box-shadow: 0 8px 20px rgba(46,255,120,0.6);
+    }
+
+    /* User List Table */
+    .user-list-box {
+        max-width: 1000px;
+        margin: 60px auto;
+        padding: 25px;
+        border-radius: 15px;
+        background: rgba(46,213,115,0.18);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(126,255,178,0.3);
+        box-shadow: 0 8px 25px rgba(46,255,120,0.35);
+        z-index: 5;
+        position: relative;
+        color: #0a0f24;
+    }
+
+    .user-list-box h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #7bed9f;
+        font-size: 28px;
+        font-weight: 600;
+        text-shadow: 0 0 10px rgba(126,255,178,0.6);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        color: #0a0f24;
+    }
+
+    th {
+        background: rgba(46,213,115,0.8);
+        padding: 14px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        color: #0a0f24;
+    }
+
+    td {
+        padding: 12px;
+        background: rgba(0,46,23,0.35);
+        border-bottom: 1px solid rgba(126,255,178,0.3);
+        color: #e4ffe4;
+    }
+
+    tr:hover {
+        background: rgba(126,255,178,0.08);
+        transition: 0.3s;
+    }
+
+    .btn-edit {
+        background: #00ff7f;
+        padding: 6px 12px;
+        border-radius: 8px;
+        color: #0a0f24;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    .btn-edit:hover {
+        box-shadow: 0 0 8px #00ff7f;
+    }
+
+    .btn-delete {
+        background: #2ed573;
+        padding: 6px 12px;
+        border-radius: 8px;
+        color: #0a0f24;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    .btn-delete:hover {
+        box-shadow: 0 0 8px #7bed9f;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar" style="justify-content:flex-start; gap:25px;">
+    <a href="{% url 'admin_dashboard' %}" class="back-btn">Back to Dashboard</a>
+    <div class="brand">Admin Panel</div>
+</div>
+
+<section class="hero-wrap">
+    <div class="hero-overlay"></div>
+
+    <!-- FORM -->
+    <div class="user-container">
+        {% if edit_mode %}
+            <h2>Edit User</h2>
+        {% else %}
+            <h2>Add New User</h2>
+        {% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="text" name="name" placeholder="Name" value="{{ form.name.value|default:'' }}" required>
+    <input type="email" name="email" placeholder="Email" value="{{ form.email.value|default:'' }}" required>
+    <input type="text" name="password" placeholder="Password" value="{{ form.password.value|default:'' }}" required>
+    <input type="text" name="phonenumber" placeholder="Phone Number" value="{{ form.phonenumber.value|default:'' }}" required>
+
+    {% if form.errors %}
+        <div style="color:red; margin-bottom:10px;">
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if edit_mode %}
+        <button class="btn-submit" name="update_user">Update User</button>
+        <div style="text-align:center; margin-top:15px;">
+            <a href="{% url 'admin_user_add' %}" style="color:#7bed9f; text-decoration:underline;">Cancel</a>
+        </div>
+    {% else %}
+        <button class="btn-submit" name="add_user">Add User</button>
+    {% endif %}
+</form>
+
+    </div>
+
+    <!-- USER LIST -->
+    <div class="user-list-box">
+        <h2>All Users</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Password</th><th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td>{{ u.id }}</td>
+                    <td>{{ u.name }}</td>
+                    <td>{{ u.email }}</td>
+                    <td>{{ u.phonenumber }}</td>
+                    <td>{{ u.password }}</td>
+                    <td>
+                        <a class="btn-edit" href="{% url 'admin_user_edit' u.id %}">Edit</a>
+                        <a class="btn-delete" href="{% url 'admin_user_delete' u.id %}" onclick="return confirm('Delete this user?')">Delete</a>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr><td colspan="6" style="text-align:center;">No users found</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+</body>
+</html>

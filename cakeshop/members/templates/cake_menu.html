@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cake Menu - Cake Store</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #f3f5f9;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .home-icon {
+      font-size: 18px;
+      text-decoration: none;
+      color: #d35400;
+      margin: 20px;
+      display: inline-block;
+      font-weight: 600;
+    }
+
+    .category-tab {
+      padding: 15px;
+      background: white;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 600;
+      border: 2px solid transparent;
+    }
+
+    .category-tab:hover,
+    .category-tab.active {
+      border-color: #d35400;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      transform: translateY(-4px);
+    }
+
+    .cake-card {
+      border-radius: 15px;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .cake-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .cake-card img {
+      height: 220px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .cake-card .title {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .cake-card .btn-primary {
+      background: #d35400;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #8e44ad;
+    }
+
+    .cake-section {
+      display: none;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<a href="{% url 'user_home' %}" class="home-icon">🏠 Back to Home</a>
+
+<div class="container py-5">
+
+  <h2 class="text-center fw-bold mb-5" style="color:#8e44ad;">
+    🍰 Explore Our Delicious Cakes
+  </h2>
+
+  <!-- CATEGORY SELECTOR -->
+  <div class="row text-center mb-4 g-4">
+
+    <div class="col-md-3">
+      <div id="tabBirthday" class="category-tab" onclick="showCakes('birthday', 'tabBirthday')">
+        🎉 Birthday Cakes
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div id="tabWedding" class="category-tab" onclick="showCakes('wedding', 'tabWedding')">
+        💍 Wedding Cakes
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div id="tabCupcake" class="category-tab" onclick="showCakes('cupcake', 'tabCupcake')">
+        🧁 Cupcakes
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div id="tabCustom" class="category-tab" onclick="showCakes('custom', 'tabCustom')">
+        🎨 Custom Cakes
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- BIRTHDAY CAKES -->
+  <div id="birthday" class="cake-section">
+    <h3 class="section-title">🎉 Birthday Cakes</h3>
+
+    <div class="row">
+      {% for c in birthday_cakes %}
+      <div class="col-md-4 mb-4">
+        <div class="cake-card">
+          <img src="{{ c.image.url }}">
+          <div class="p-3">
+            <div class="title">{{ c.name }}</div>
+            <p class="text-muted mb-1">Flavor: {{ c.flavor }}</p>
+            <p class="text-muted mb-1">Weight: {{ c.weight }}</p>
+
+            <!-- ✅ Quantity Added -->
+            <p class="text-muted mb-1">Available:  
+              {% if c.quantity > 0 %}
+                <strong style="color:green;">{{ c.quantity }}</strong>
+              {% else %}
+                <strong style="color:red;">Out of Stock</strong>
+              {% endif %}
+            </p>
+
+            <p class="text-muted">Price: ₹{{ c.price }}</p>
+
+            {% if c.quantity > 0 %}
+            <a href="{% url 'add_to_cart' c.id %}" class="btn btn-primary w-100">Order Now</a>
+            {% else %}
+            <button class="btn btn-secondary w-100" disabled>Out of Stock</button>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p>No birthday cakes available.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+
+  <!-- WEDDING CAKES -->
+  <div id="wedding" class="cake-section">
+    <h3 class="section-title">💍 Wedding Cakes</h3>
+
+    <div class="row">
+      {% for c in wedding_cakes %}
+      <div class="col-md-4 mb-4">
+        <div class="cake-card">
+          <img src="{{ c.image.url }}">
+          <div class="p-3">
+            <div class="title">{{ c.name }}</div>
+            <p class="text-muted mb-1">Flavor: {{ c.flavor }}</p>
+            <p class="text-muted mb-1">Weight: {{ c.weight }}</p>
+
+            <!-- Quantity -->
+            <p class="text-muted mb-1">Available:  
+              {% if c.quantity > 0 %}
+                <strong style="color:green;">{{ c.quantity }}</strong>
+              {% else %}
+                <strong style="color:red;">Out of Stock</strong>
+              {% endif %}
+            </p>
+
+            <p class="text-muted">Price: ₹{{ c.price }}</p>
+
+            {% if c.quantity > 0 %}
+            <a href="{% url 'add_to_cart' c.id %}" class="btn btn-primary w-100">Order Now</a>
+            {% else %}
+            <button class="btn btn-secondary w-100" disabled>Out of Stock</button>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p>No wedding cakes available.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+
+  <!-- CUPCAKES -->
+  <div id="cupcake" class="cake-section">
+    <h3 class="section-title">🧁 Cupcakes</h3>
+
+    <div class="row">
+      {% for c in cupcakes %}
+      <div class="col-md-4 mb-4">
+        <div class="cake-card">
+          <img src="{{ c.image.url }}">
+          <div class="p-3">
+            <div class="title">{{ c.name }}</div>
+            <p class="text-muted mb-1">Flavor: {{ c.flavor }}</p>
+            <p class="text-muted mb-1">Weight: {{ c.weight }}</p>
+
+            <!-- Quantity -->
+            <p class="text-muted mb-1">Available:  
+              {% if c.quantity > 0 %}
+                <strong style="color:green;">{{ c.quantity }}</strong>
+              {% else %}
+                <strong style="color:red;">Out of Stock</strong>
+              {% endif %}
+            </p>
+
+            <p class="text-muted">Price: ₹{{ c.price }}</p>
+
+            {% if c.quantity > 0 %}
+            <a href="{% url 'add_to_cart' c.id %}" class="btn btn-primary w-100">Order Now</a>
+            {% else %}
+            <button class="btn btn-secondary w-100" disabled>Out of Stock</button>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p>No cupcakes available.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+
+  <!-- CUSTOM CAKES -->
+  <div id="custom" class="cake-section">
+    <h3 class="section-title">🎨 Custom Cakes</h3>
+
+    <div class="row">
+      {% for c in custom_cakes %}
+      <div class="col-md-4 mb-4">
+        <div class="cake-card">
+          <img src="{{ c.image.url }}">
+          <div class="p-3">
+            <div class="title">{{ c.name }}</div>
+            <p class="text-muted mb-1">Flavor: {{ c.flavor }}</p>
+            <p class="text-muted mb-1">Weight: {{ c.weight }}</p>
+
+            <!-- Quantity -->
+            <p class="text-muted mb-1">Available:  
+              {% if c.quantity > 0 %}
+                <strong style="color:green;">{{ c.quantity }}</strong>
+              {% else %}
+                <strong style="color:red;">Out of Stock</strong>
+              {% endif %}
+            </p>
+
+            <p class="text-muted">Price: ₹{{ c.price }}</p>
+
+            {% if c.quantity > 0 %}
+            <a href="{% url 'add_to_cart' c.id %}" class="btn btn-primary w-100">Order Now</a>
+            {% else %}
+            <button class="btn btn-secondary w-100" disabled>Out of Stock</button>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <p>No custom cakes available.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Default section
+  showCakes("birthday", "tabBirthday");
+
+  function showCakes(sectionId, tabId) {
+    document.querySelectorAll('.cake-section').forEach(sec => sec.style.display = 'none');
+    document.getElementById(sectionId).style.display = 'block';
+
+    document.querySelectorAll('.category-tab').forEach(tab => tab.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+  }
+</script>
+
+</body>
+</html>

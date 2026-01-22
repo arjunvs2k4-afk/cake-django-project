@@ -1,0 +1,204 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Orders - Cake Store</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0a0f24, #1b2945, #0a0f24);
+    color: #e4e4e4;
+    min-height: 100vh;
+    padding-top: 50px;
+}
+
+.container { 
+    max-width: 1300px;   /* Increased for full table width */
+}
+
+h2 {
+    font-weight: 700;
+    font-size: 30px;
+    margin-bottom: 25px;
+    text-align: center;
+    background: linear-gradient(90deg, #2ed573, #7bed9f);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent; /* FIXED */
+    text-shadow: 0 0 10px rgba(126, 255, 178, 0.6);
+}
+
+
+.btn-back {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(126,255,178,0.4);
+    color: #7bed9f !important;
+    padding: 10px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    margin-bottom: 20px;
+    display: inline-block;
+    transition: all 0.3s;
+}
+.btn-back:hover {
+    background: rgba(126,255,178,0.15);
+    color: #000 !important;
+    transform: translateX(5px);
+}
+
+.premium-box {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(126,255,178,0.2);
+    box-shadow: 0 15px 35px rgba(0,255,150,0.3);
+    overflow-x: auto;  
+}
+
+table {
+    width: 100%;
+    min-width: 1100px;              
+    border-collapse: separate;
+    border-spacing: 0;
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,255,150,0.3);
+}
+
+thead tr {
+    background: rgba(126,255,178,0.2);
+}
+
+th, td {
+    padding: 12px 15px;
+    font-weight: 500;
+    text-align: center;
+    border-bottom: 1px solid rgba(126,255,178,0.3);
+    font-size: 12px;
+    transition: all 0.3s;
+}
+
+tbody tr:hover {
+    background: rgba(126,255,178,0.1);
+    transform: scale(1.01);
+}
+
+.btn-delete {
+    background: rgba(255, 80, 80, 0.2);
+    border: 1px solid rgba(255, 80, 80, 0.6);
+    color: #ff4d4d;
+    padding: 6px 14px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+.btn-delete:hover {
+    background: rgba(255, 50, 50, 0.5);
+    color: white;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <a href="{% url 'admin_dashboard' %}" class="btn-back">⬅ Back to Dashboard</a>
+
+    <div class="premium-box">
+        <h2>📦 All Customer Orders</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer Info</th>
+                    <th>User Account</th>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Total</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th>Order Date</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>{{ order.id }}</td>
+
+                    <td>
+                        <strong>{{ order.customer_name }}</strong><br>
+                        {{ order.customer_email }}<br>
+                        {{ order.customer_phone }}
+                    </td>
+
+                    <td>
+                        {% if order.user %}
+                            <strong>Username:</strong> {{ order.user.name }} <br>
+                            <strong>Email:</strong> {{ order.user.email }} <br>
+                        {% else %}
+                            <span class="text-warning">Guest Checkout</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ order.product.name }}</td>
+                    <td>{{ order.quantity }}</td>
+                    <td>₹{{ order.total_price }}</td>
+
+                    <td>
+                        {% if order.payment_method == "gpay" %} Google Pay
+                        {% elif order.payment_method == "phonepe" %} PhonePe
+                        {% elif order.payment_method == "paytm" %} Paytm
+                        {% elif order.payment_method == "upi" %} UPI
+                        {% elif order.payment_method == "card" %} Card
+                        {% elif order.payment_method == "cod" %} Cash on Delivery
+                        {% else %} N/A {% endif %}
+                    </td>
+
+                    <td>
+                        <form method="POST" action="{% url 'order_update_status' order.id %}">
+                            {% csrf_token %}
+                            <select name="status" class="form-select" onchange="this.form.submit()">
+                                {% for key, value in order.STATUS_CHOICES %}
+                                <option value="{{ key }}" {% if order.status == key %}selected{% endif %}>
+                                    {{ value }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </form>
+                    </td>
+
+                    <td>{{ order.order_date|date:"d M Y H:i" }}</td>
+
+                    <td>
+                        <form method="POST" action="{% url 'order_delete' order.id %}">
+                            {% csrf_token %}
+                            <button class="btn-delete" onclick="return confirm('Are you sure to delete this order?');">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="10" class="text-center">No orders found.</td>
+                </tr>
+
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

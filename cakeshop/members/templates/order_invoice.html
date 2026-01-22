@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Invoice Order #{{ order.id }}</title>
+
+<style>
+body { font-family: Arial, sans-serif; margin: 20px; }
+h1 { text-align: center; color: #8e44ad; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+table, th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+th { background-color: #f3f3f3; }
+.total { text-align: right; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>Invoice - Order #{{ order.id }}</h1>
+
+<p><strong>Customer:</strong> {{ order.customer_name }}<br>
+<strong>Email:</strong> {{ order.customer_email }}<br>
+<strong>Phone:</strong> {{ order.customer_phone }}<br>
+<strong>Address:</strong> {{ order.address }}</p>
+
+<table>
+    <tr>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Price (₹)</th>
+        <th>Total (₹)</th>
+    </tr>
+
+    <tr>
+        <td>{{ order.product.name }}</td>
+        <td>{{ order.quantity }}</td>
+        <td>{{ order.product.price }}</td>
+        <td>{{ order.total_price }}</td>
+    </tr>
+
+    <tr>
+        <td colspan="3" class="total">Grand Total:</td>
+        <td>{{ order.total_price }}</td>
+    </tr>
+</table>
+
+<p><strong>Status:</strong> {{ order.status }}</p>
+<p><em>Thank you for ordering from our Cake Store!</em></p>
+
+</body>
+</html>
